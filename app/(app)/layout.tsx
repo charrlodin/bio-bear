@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
-import { useMutation } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -88,6 +88,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { isLoaded, isSignedIn } = useUser();
   const pathname = usePathname();
   const getOrCreateUser = useMutation(api.users.getOrCreateCurrentUser);
+  const currentUser = useQuery(api.users.getCurrentUser);
 
   useEffect(() => {
     if (isLoaded && isSignedIn) {
@@ -157,13 +158,15 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
         {/* View page link */}
         <div className="p-4 border-t border-border">
-          <Link
-            href="/preview"
+          <a
+            href={currentUser ? `/${currentUser.username}` : "#"}
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-bg-primary border border-border rounded-xl text-sm font-medium text-text-secondary hover:text-text-primary hover:border-accent transition-colors"
           >
             <ExternalLinkIcon />
             View your page
-          </Link>
+          </a>
         </div>
 
         {/* User */}

@@ -87,16 +87,40 @@ function CalendarIcon({ className = "w-5 h-5" }: { className?: string }) {
   );
 }
 
+function ChevronUpIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  );
+}
+
+function ChevronDownIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  );
+}
+
 function LinkCard({
   link,
   onUpdate,
   onDelete,
   onToggleVisibility,
+  onMoveUp,
+  onMoveDown,
+  isFirst,
+  isLast,
 }: {
   link: LinkData;
   onUpdate: (id: Id<"links">, data: { title?: string; url?: string; isPrimary?: boolean; icon?: string; startsAt?: number | null; endsAt?: number | null }) => void;
   onDelete: (id: Id<"links">) => void;
   onToggleVisibility: (id: Id<"links">, isVisible: boolean) => void;
+  onMoveUp: () => void;
+  onMoveDown: () => void;
+  isFirst: boolean;
+  isLast: boolean;
 }) {
   const [isEditing, setIsEditing] = useState(false);
   const [title, setTitle] = useState(link.title);
@@ -130,9 +154,22 @@ function LinkCard({
     return (
       <div className="bg-bg-secondary rounded-2xl border border-border p-3 transition-all">
         <div className="flex items-center gap-3">
-          <button className="text-text-secondary hover:text-text-primary cursor-grab active:cursor-grabbing">
-            <GripIcon className="w-5 h-5" />
-          </button>
+          <div className="flex flex-col">
+            <button 
+              onClick={onMoveUp} 
+              disabled={isFirst}
+              className="p-0.5 text-text-secondary hover:text-text-primary disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <ChevronUpIcon className="w-4 h-4" />
+            </button>
+            <button 
+              onClick={onMoveDown} 
+              disabled={isLast}
+              className="p-0.5 text-text-secondary hover:text-text-primary disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <ChevronDownIcon className="w-4 h-4" />
+            </button>
+          </div>
           <div className="flex-1 border-t border-border"></div>
           <button
             onClick={() => onToggleVisibility(link._id, !link.isVisible)}
@@ -158,9 +195,22 @@ function LinkCard({
     return (
       <div className="bg-bg-secondary rounded-2xl border border-border p-4 transition-all">
         <div className="flex items-start gap-3">
-          <button className="mt-1 text-text-secondary hover:text-text-primary cursor-grab active:cursor-grabbing">
-            <GripIcon className="w-5 h-5" />
-          </button>
+          <div className="flex flex-col mt-1">
+            <button 
+              onClick={onMoveUp} 
+              disabled={isFirst}
+              className="p-0.5 text-text-secondary hover:text-text-primary disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <ChevronUpIcon className="w-4 h-4" />
+            </button>
+            <button 
+              onClick={onMoveDown} 
+              disabled={isLast}
+              className="p-0.5 text-text-secondary hover:text-text-primary disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <ChevronDownIcon className="w-4 h-4" />
+            </button>
+          </div>
           <div className="flex-1 min-w-0">
             {isEditing ? (
               <div className="space-y-3">
@@ -234,9 +284,22 @@ function LinkCard({
       } p-4 transition-all`}
     >
       <div className="flex items-start gap-3">
-        <button className="mt-1 text-text-secondary hover:text-text-primary cursor-grab active:cursor-grabbing">
-          <GripIcon className="w-5 h-5" />
-        </button>
+        <div className="flex flex-col mt-1">
+          <button 
+            onClick={onMoveUp} 
+            disabled={isFirst}
+            className="p-0.5 text-text-secondary hover:text-text-primary disabled:opacity-30 disabled:cursor-not-allowed"
+          >
+            <ChevronUpIcon className="w-4 h-4" />
+          </button>
+          <button 
+            onClick={onMoveDown} 
+            disabled={isLast}
+            className="p-0.5 text-text-secondary hover:text-text-primary disabled:opacity-30 disabled:cursor-not-allowed"
+          >
+            <ChevronDownIcon className="w-4 h-4" />
+          </button>
+        </div>
 
         <div className="flex-1 min-w-0">
           {isEditing ? (
@@ -528,6 +591,7 @@ export default function LinksPage() {
   const updateLink = useMutation(api.links.updateLink);
   const deleteLink = useMutation(api.links.deleteLink);
   const toggleVisibility = useMutation(api.links.toggleVisibility);
+  const reorderLinks = useMutation(api.links.reorderLinks);
 
   const handleAddLink = async (title: string, url: string) => {
     await createLink({ title, url });
@@ -542,6 +606,18 @@ export default function LinksPage() {
     data: { title?: string; url?: string; isPrimary?: boolean; icon?: string; startsAt?: number | null; endsAt?: number | null }
   ) => {
     await updateLink({ linkId: id, ...data });
+  };
+
+  const handleMoveLink = async (index: number, direction: "up" | "down") => {
+    if (!links) return;
+    const newIndex = direction === "up" ? index - 1 : index + 1;
+    if (newIndex < 0 || newIndex >= links.length) return;
+    
+    const newOrder = [...links];
+    const [moved] = newOrder.splice(index, 1);
+    newOrder.splice(newIndex, 0, moved);
+    
+    await reorderLinks({ orderedIds: newOrder.map(l => l._id) });
   };
 
   const handleDeleteLink = async (id: Id<"links">) => {
@@ -578,13 +654,17 @@ export default function LinksPage() {
               <p>No links yet. Add your first link below.</p>
             </div>
           ) : (
-            links.map((link) => (
+            links.map((link, index) => (
               <LinkCard
                 key={link._id}
                 link={link as LinkData}
                 onUpdate={handleUpdateLink}
                 onDelete={handleDeleteLink}
                 onToggleVisibility={handleToggleVisibility}
+                onMoveUp={() => handleMoveLink(index, "up")}
+                onMoveDown={() => handleMoveLink(index, "down")}
+                isFirst={index === 0}
+                isLast={index === links.length - 1}
               />
             ))
           )}
