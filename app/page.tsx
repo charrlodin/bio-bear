@@ -5,7 +5,13 @@ import Link from "next/link";
 
 function ArrowRight({ className = "w-5 h-5" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
       <path d="M5 12h14M12 5l7 7-7 7" />
     </svg>
   );
@@ -13,7 +19,13 @@ function ArrowRight({ className = "w-5 h-5" }: { className?: string }) {
 
 function LinkIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
       <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
       <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
     </svg>
@@ -22,7 +34,13 @@ function LinkIcon({ className = "w-6 h-6" }: { className?: string }) {
 
 function ChartIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
       <path d="M18 20V10M12 20V4M6 20v-6" />
     </svg>
   );
@@ -30,7 +48,13 @@ function ChartIcon({ className = "w-6 h-6" }: { className?: string }) {
 
 function PaletteIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
       <circle cx="13.5" cy="6.5" r="0.5" fill="currentColor" />
       <circle cx="17.5" cy="10.5" r="0.5" fill="currentColor" />
       <circle cx="8.5" cy="7.5" r="0.5" fill="currentColor" />
@@ -42,7 +66,13 @@ function PaletteIcon({ className = "w-6 h-6" }: { className?: string }) {
 
 function ShieldIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
     </svg>
   );
@@ -60,8 +90,18 @@ export default function Home() {
             </span>
           </div>
           <div className="hidden sm:flex items-center gap-1 text-sm text-text-secondary">
-            <a href="#features" className="px-4 py-2 hover:text-text-primary transition-colors rounded-full hover:bg-accent-soft">Features</a>
-            <a href="https://github.com" className="px-4 py-2 hover:text-text-primary transition-colors rounded-full hover:bg-accent-soft">GitHub</a>
+            <a
+              href="#features"
+              className="px-4 py-2 hover:text-text-primary transition-colors rounded-full hover:bg-accent-soft"
+            >
+              Features
+            </a>
+            <a
+              href="https://github.com/charrlodin/bio-bear"
+              className="px-4 py-2 hover:text-text-primary transition-colors rounded-full hover:bg-accent-soft"
+            >
+              GitHub
+            </a>
           </div>
           <div className="flex items-center gap-2 pl-2">
             <SignedOut>
@@ -98,17 +138,18 @@ export default function Home() {
                 Free and open source
               </span>
             </div>
-            
+
             <h1 className="font-display font-bold text-5xl sm:text-6xl lg:text-7xl leading-[1] tracking-tight animate-slide-up stagger-2">
               All your links,
               <br />
               <span className="text-accent">one simple page</span>
             </h1>
-            
+
             <p className="text-xl text-text-secondary max-w-md leading-relaxed animate-slide-up stagger-3">
-              Share who you are with a single link. Your music, videos, store, socials - everything in one beautiful place.
+              Share who you are with a single link. Your music, videos, store,
+              socials - everything in one beautiful place.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-4 animate-slide-up stagger-4">
               <SignedOut>
                 <SignUpButton mode="modal" forceRedirectUrl="/dashboard">
@@ -128,19 +169,19 @@ export default function Home() {
                 </Link>
               </SignedIn>
             </div>
-            
+
             <p className="text-sm text-text-secondary animate-slide-up stagger-5">
               Free forever. No credit card needed.
             </p>
           </div>
-          
+
           {/* Right Column - Phone Mockup */}
           <div className="lg:col-span-6 xl:col-span-7 relative">
             <div className="relative flex justify-center lg:justify-end">
               {/* Glow effects */}
               <div className="absolute top-20 left-10 w-40 h-40 bg-purple/30 rounded-full blur-[80px]" />
               <div className="absolute bottom-20 right-10 w-32 h-32 bg-accent/30 rounded-full blur-[60px]" />
-              
+
               {/* Phone frame */}
               <div className="relative w-[280px] sm:w-[320px] animate-float">
                 <div className="bg-gradient-to-b from-[#2D2A26] to-[#1a1815] rounded-[3rem] p-3 shadow-2xl">
@@ -149,7 +190,7 @@ export default function Home() {
                     <div className="h-8 flex items-center justify-center">
                       <div className="w-24 h-6 bg-text-primary rounded-full" />
                     </div>
-                    
+
                     {/* Content */}
                     <div className="px-6 pb-8 space-y-5">
                       {/* Profile */}
@@ -157,14 +198,20 @@ export default function Home() {
                         <div className="w-20 h-20 rounded-full bg-gradient-to-br from-accent to-purple p-[3px]">
                           <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
                             <div className="w-full h-full bg-gradient-to-br from-accent-soft to-purple/10 flex items-center justify-center">
-                              <span className="font-display font-bold text-2xl text-text-primary">S</span>
+                              <span className="font-display font-bold text-2xl text-text-primary">
+                                S
+                              </span>
                             </div>
                           </div>
                         </div>
-                        <h3 className="font-display font-bold text-xl mt-3 text-text-primary">@sarah</h3>
-                        <p className="text-text-secondary text-sm text-center mt-1">Artist & Musician</p>
+                        <h3 className="font-display font-bold text-xl mt-3 text-text-primary">
+                          @sarah
+                        </h3>
+                        <p className="text-text-secondary text-sm text-center mt-1">
+                          Artist & Musician
+                        </p>
                       </div>
-                      
+
                       {/* Links */}
                       <div className="space-y-3">
                         <div className="w-full p-4 bg-accent text-white rounded-2xl text-center font-semibold text-sm shadow-sm">
@@ -180,7 +227,7 @@ export default function Home() {
                           Follow me
                         </div>
                       </div>
-                      
+
                       {/* Footer */}
                       <div className="flex justify-center pt-2">
                         <span className="text-xs text-text-secondary font-display">
@@ -208,50 +255,57 @@ export default function Home() {
                 <span className="text-accent">creators like you</span>
               </h2>
               <p className="text-text-secondary mt-4 text-lg">
-                Whether you&apos;re an artist, musician, writer, or just someone with a lot to share.
+                Whether you&apos;re an artist, musician, writer, or just someone
+                with a lot to share.
               </p>
             </div>
-            
+
             {/* Right - Feature grid */}
             <div className="lg:col-span-8 grid sm:grid-cols-2 gap-6">
               {[
-                { 
-                  icon: LinkIcon, 
-                  title: "All your links in one place", 
+                {
+                  icon: LinkIcon,
+                  title: "All your links in one place",
                   desc: "Music, videos, shop, socials - add whatever matters to you. Up to 50 links.",
-                  color: "accent"
+                  color: "accent",
                 },
-                { 
-                  icon: ChartIcon, 
-                  title: "See who&apos;s clicking", 
+                {
+                  icon: ChartIcon,
+                  title: "See who&apos;s clicking",
                   desc: "Simple stats that respect privacy. No creepy tracking, just helpful numbers.",
-                  color: "purple"
+                  color: "purple",
                 },
-                { 
-                  icon: PaletteIcon, 
-                  title: "Make it yours", 
+                {
+                  icon: PaletteIcon,
+                  title: "Make it yours",
                   desc: "Pick a theme that fits your vibe. Colors, fonts, layout - totally customizable.",
-                  color: "mint"
+                  color: "mint",
                 },
-                { 
-                  icon: ShieldIcon, 
-                  title: "Your data, your rules", 
+                {
+                  icon: ShieldIcon,
+                  title: "Your data, your rules",
                   desc: "Open source and privacy-first. We don&apos;t sell your data. Ever.",
-                  color: "accent"
+                  color: "accent",
                 },
               ].map(({ icon: Icon, title, desc, color }) => (
-                <div 
+                <div
                   key={title}
                   className="group p-6 bg-bg-secondary rounded-3xl border border-border hover:shadow-lg transition-all duration-300"
                 >
-                  <div className={`w-12 h-12 flex items-center justify-center rounded-2xl mb-4 ${
-                    color === 'accent' ? 'bg-accent-soft text-accent' :
-                    color === 'purple' ? 'bg-purple/10 text-purple' :
-                    'bg-mint/10 text-mint'
-                  }`}>
+                  <div
+                    className={`w-12 h-12 flex items-center justify-center rounded-2xl mb-4 ${
+                      color === "accent"
+                        ? "bg-accent-soft text-accent"
+                        : color === "purple"
+                          ? "bg-purple/10 text-purple"
+                          : "bg-mint/10 text-mint"
+                    }`}
+                  >
                     <Icon />
                   </div>
-                  <h3 className="font-display font-semibold text-xl mb-2">{title}</h3>
+                  <h3 className="font-display font-semibold text-xl mb-2">
+                    {title}
+                  </h3>
                   <p className="text-text-secondary leading-relaxed">{desc}</p>
                 </div>
               ))}
@@ -267,13 +321,14 @@ export default function Home() {
             {/* Decorative shapes */}
             <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-2xl" />
             <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
-            
+
             <div className="relative">
               <h2 className="font-display font-bold text-3xl lg:text-5xl text-white leading-tight">
                 Your link is waiting
               </h2>
               <p className="text-lg text-white/80 mt-4 max-w-md mx-auto">
-                Join thousands of creators sharing what they love. It only takes a minute.
+                Join thousands of creators sharing what they love. It only takes
+                a minute.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
                 <SignedOut>
@@ -309,13 +364,20 @@ export default function Home() {
             bio<span className="text-accent">bear</span>
           </span>
           <div className="flex items-center gap-8 text-sm text-text-secondary">
-            <a href="#" className="hover:text-text-primary transition-colors">About</a>
-            <a href="#" className="hover:text-text-primary transition-colors">Privacy</a>
-            <a href="https://github.com" className="hover:text-text-primary transition-colors">GitHub</a>
+            <a href="#" className="hover:text-text-primary transition-colors">
+              About
+            </a>
+            <a href="#" className="hover:text-text-primary transition-colors">
+              Privacy
+            </a>
+            <a
+              href="https://github.com"
+              className="hover:text-text-primary transition-colors"
+            >
+              GitHub
+            </a>
           </div>
-          <p className="text-sm text-text-secondary">
-            Free forever
-          </p>
+          <p className="text-sm text-text-secondary">Free forever</p>
         </div>
       </footer>
     </div>
